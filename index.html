@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Password Manager</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-start min-h-screen pt-20">
+<div class="w-full max-w-md bg-white rounded-xl shadow-lg p-6">
+
+    <h1 class="text-2xl font-bold mb-4 text-center">Password Manager</h1>
+
+    <!-- Login -->
+    <div id="login-section" class="space-y-4">
+        <input type="password" id="master-password" placeholder="Master Password" class="w-full px-4 py-2 border rounded">
+        <button id="login-btn" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Unlock Vault</button>
+    </div>
+
+    <!-- Vault -->
+    <div id="vault-section" class="space-y-4 hidden">
+
+        <!-- Add Entry -->
+        <div class="space-y-2">
+            <input type="text" id="site" placeholder="Site" class="w-full px-4 py-2 border rounded">
+            <input type="text" id="username" placeholder="Username" class="w-full px-4 py-2 border rounded">
+            <div class="flex space-x-2">
+                <input type="text" id="password" placeholder="Password" class="flex-1 px-4 py-2 border rounded">
+                <button id="generate-btn" class="bg-green-500 text-white px-3 rounded hover:bg-green-600">Generate</button>
+            </div>
+            <button id="add-btn" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Add / Update</button>
+        </div>
+
+        <h2 class="text-lg font-semibold mt-4">Saved Entries</h2>
+        <ul id="vault-list" class="space-y-2"></ul>
+
+        <button id="logout-btn" class="w-full bg-red-500 text-white py-2 rounded hover:bg-red-600 mt-4">Lock Vault</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
